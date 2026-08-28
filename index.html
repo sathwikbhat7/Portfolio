@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Obsidian Data Labs | Software Engineer & Data Analyst Portfolio</title>
+    <meta name="description" content="Portfolio of Sathwik - Software Engineer & Data Analyst specializing in high-performance analytics, data pipelines, Power BI, SQL, and Python architectures."/>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#8990a8",
+                        "surface-container-lowest": "#0a0a0a",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "surface-bright": "#3a3939",
+                        "on-primary": "#002e6a",
+                        "secondary": "#06b6d4",
+                        "surface-container-highest": "#353534",
+                        "inverse-primary": "#005ac2",
+                        "surface": "#121212",
+                        "on-secondary": "#003640",
+                        "on-tertiary": "#283044",
+                        "surface-variant": "#353534",
+                        "outline-variant": "#424754",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#3b82f6",
+                        "primary-accent": "#adc6ff",
+                        "surface-container-low": "#161616",
+                        "on-background": "#e5e2e1",
+                        "on-surface-variant": "#9ca3af",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "tertiary": "#bec6e0",
+                        "surface-container-high": "#242424",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-dim": "#0a0a0a",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-error": "#690005",
+                        "primary-fixed": "#d8e2ff",
+                        "error-container": "#93000a",
+                        "outline": "#8c909f",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "primary-container": "#3b82f6",
+                        "surface-tint": "#adc6ff",
+                        "error": "#ffb4ab",
+                        "background": "#0a0a0a",
+                        "surface-container": "#1a1a1a"
+                    },
+                    spacing: {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px",
+                        "gutter": "24px"
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 100% 50%, rgba(6, 182, 212, 0.04) 0%, transparent 40%),
+                repeating-linear-gradient(to right, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 32px),
+                repeating-linear-gradient(to bottom, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 32px);
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel-hover:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.12), inset 0 0 15px rgba(59, 130, 246, 0.03);
+            transform: translateY(-2px);
+        }
+
+        .glow-badge {
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.25);
+        }
+
+        .primary-glow-btn {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            transition: all 0.25s ease;
+        }
+
+        .primary-glow-btn:hover {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .dot-indicator {
+            box-shadow: 0 0 8px #10b981;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary selection:text-white">
+
+    <!-- Top Floating Header -->
+    <header class="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/10 shadow-2xl">
+        <div class="flex justify-between items-center h-16 px-4 md:px-12 max-w-[1200px] mx-auto">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center text-primary group-hover:border-primary transition-colors">
+                    <span class="material-symbols-outlined text-lg">data_object</span>
+                </div>
+                <div class="font-bold text-xl tracking-tight text-white flex items-center gap-1.5">
+                    <span>Obsidian Data Labs</span>
+                </div>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-gray-300">
+                <a class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all" href="#about">About</a>
+                <a class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all" href="#projects">Projects</a>
+                <a class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all" href="#experience">Experience</a>
+                <a class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all" href="#skills">Skills</a>
+                <a class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all" href="#contact">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="./Sathwik-Resume.pdf" target="_blank" class="bg-primary hover:bg-blue-600 text-white text-xs font-semibold px-4 py-2 rounded-lg primary-glow-btn flex items-center gap-1.5 transition-all">
+                    <span class="material-symbols-outlined text-sm">description</span>
+                    <span>Resume</span>
+                </a>
+                
+                <!-- Mobile menu toggle -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-400 hover:text-white p-1" aria-label="Toggle Navigation Menu">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 bg-[#0e0e0e]/95 backdrop-blur-2xl px-6 py-4 space-y-3">
+            <a class="block text-gray-300 hover:text-white py-1" href="#about" onclick="toggleMobileMenu()">About</a>
+            <a class="block text-gray-300 hover:text-white py-1" href="#projects" onclick="toggleMobileMenu()">Projects</a>
+            <a class="block text-gray-300 hover:text-white py-1" href="#experience" onclick="toggleMobileMenu()">Experience</a>
+            <a class="block text-gray-300 hover:text-white py-1" href="#skills" onclick="toggleMobileMenu()">Skills</a>
+            <a class="block text-gray-300 hover:text-white py-1" href="#contact" onclick="toggleMobileMenu()">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow pt-24 pb-20 px-4 md:px-12 max-w-[1200px] mx-auto w-full">
+        
+        <!-- Hero Section -->
+        <section class="pt-12 pb-20 md:py-28 flex flex-col justify-center relative" id="about">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-widest mb-6 w-fit">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 dot-indicator animate-pulse"></span>
+                <span>Software Engineer &amp; Data Analyst</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6 max-w-4xl">
+                Transforming complex data into <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-primary-accent">actionable intelligence</span> &amp; scalable systems.
+            </h1>
+
+            <p class="text-gray-400 text-base sm:text-lg md:text-xl max-w-3xl mb-10 leading-relaxed">
+                Bridging the gap between sophisticated analytical models and high-performance engineering architectures. Specializing in automated ETL pipelines, enterprise business intelligence, and high-impact data visualization.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <a class="bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium text-sm primary-glow-btn flex items-center gap-2" href="#projects">
+                    <span class="material-symbols-outlined text-sm">explore</span>
+                    <span>Explore Projects</span>
+                </a>
+                <a class="border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 text-white px-6 py-3 rounded-lg font-medium text-sm transition-colors flex items-center gap-2" href="./Sathwik-Resume.pdf" target="_blank">
+                    <span class="material-symbols-outlined text-sm">download</span>
+                    <span>View Resume</span>
+                </a>
+                <a class="border border-white/10 hover:border-white/20 hover:bg-white/5 text-gray-300 hover:text-white px-6 py-3 rounded-lg font-medium text-sm transition-colors" href="#contact">
+                    Get in Touch
+                </a>
+            </div>
+
+            <!-- Key Metric Counters Bento -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 pt-8 border-t border-white/5">
+                <div class="glass-panel p-4 rounded-xl">
+                    <div class="text-xs uppercase tracking-wider text-gray-400 mb-1 font-semibold">Records Analyzed</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-blue-400">100M+</div>
+                    <div class="text-xs text-gray-500 mt-1">Multi-source datasets</div>
+                </div>
+                <div class="glass-panel p-4 rounded-xl">
+                    <div class="text-xs uppercase tracking-wider text-gray-400 mb-1 font-semibold">Latency Reduction</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-cyan-400">-40%</div>
+                    <div class="text-xs text-gray-500 mt-1">Query optimization</div>
+                </div>
+                <div class="glass-panel p-4 rounded-xl">
+                    <div class="text-xs uppercase tracking-wider text-gray-400 mb-1 font-semibold">Ingestion Speed</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-blue-400">&lt;500ms</div>
+                    <div class="text-xs text-gray-500 mt-1">Real-time health pipeline</div>
+                </div>
+                <div class="glass-panel p-4 rounded-xl">
+                    <div class="text-xs uppercase tracking-wider text-gray-400 mb-1 font-semibold">Enterprise Case Studies</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-cyan-400">4 Architecture</div>
+                    <div class="text-xs text-gray-500 mt-1">End-to-end delivery</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects / Case Studies Section -->
+        <section class="py-20 border-t border-white/5" id="projects">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <div class="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-2">
+                        <span class="material-symbols-outlined text-base">layers</span>
+                        <span>Selected Works</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Featured Case Studies &amp; Architecture</h2>
+                </div>
+                <p class="text-gray-400 text-sm max-w-md mt-4 md:mt-0">
+                    Comprehensive deep-dives showcasing data pipeline engineering, business intelligence, and full-stack analytical systems.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Project 1: Car Sales Analysis -->
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-blue-500/20 transition-all"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
+                                <span class="material-symbols-outlined text-xl">directions_car</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="bg-[#1e1e1e] border border-white/10 text-cyan-400 text-xs px-2.5 py-1 rounded-md font-semibold">Power BI</span>
+                                <span class="bg-[#1e1e1e] border border-white/10 text-gray-300 text-xs px-2.5 py-1 rounded-md font-semibold">DAX</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">Car Sales Performance Dashboard</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2">
+                            Interactive executive dashboard tracking automotive sales metrics, regional revenue disparities, and inventory distribution models across global dealerships.
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-black/40 border border-white/5 mb-6">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Revenue Tracked</div>
+                                <div class="text-base font-bold text-white mt-0.5">$42.8M</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Units Sold</div>
+                                <div class="text-base font-bold text-blue-400 mt-0.5">1,240</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">ROI Impact</div>
+                                <div class="text-base font-bold text-cyan-400 mt-0.5">+15%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="w-full py-2.5 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-primary hover:border-primary text-white text-sm font-medium transition-all flex items-center justify-center gap-2 group-hover:bg-primary group-hover:border-primary" 
+                       href="./stitch_premium_data_analytics_portfolio/car_sales_analysis_case_study/code.html">
+                        <span>Read Case Study</span>
+                        <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+                    </a>
+                </div>
+
+                <!-- Project 2: Pizza Sales Analysis -->
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-500/20 transition-all"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                                <span class="material-symbols-outlined text-xl">local_pizza</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="bg-[#1e1e1e] border border-white/10 text-cyan-400 text-xs px-2.5 py-1 rounded-md font-semibold">SQL</span>
+                                <span class="bg-[#1e1e1e] border border-white/10 text-gray-300 text-xs px-2.5 py-1 rounded-md font-semibold">Excel</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Pizza Sales &amp; Query Optimization</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2">
+                            Deep-dive relational database analysis optimizing complex queries, uncovering temporal purchasing patterns, and forecasting peak hour ingredient demands.
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-black/40 border border-white/5 mb-6">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Query Latency</div>
+                                <div class="text-base font-bold text-cyan-400 mt-0.5">-40%</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Data Points</div>
+                                <div class="text-base font-bold text-white mt-0.5">500k+</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Forecasting</div>
+                                <div class="text-base font-bold text-blue-400 mt-0.5">Peak Hours</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="w-full py-2.5 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-primary hover:border-primary text-white text-sm font-medium transition-all flex items-center justify-center gap-2 group-hover:bg-primary group-hover:border-primary" 
+                       href="./stitch_premium_data_analytics_portfolio/pizza_sales_analysis_case_study/code.html">
+                        <span>Read Case Study</span>
+                        <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+                    </a>
+                </div>
+
+                <!-- Project 3: Accenture Strategic BI -->
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-blue-500/20 transition-all"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
+                                <span class="material-symbols-outlined text-xl">analytics</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="bg-[#1e1e1e] border border-white/10 text-cyan-400 text-xs px-2.5 py-1 rounded-md font-semibold">Accenture BI</span>
+                                <span class="bg-[#1e1e1e] border border-white/10 text-gray-300 text-xs px-2.5 py-1 rounded-md font-semibold">Data Modeling</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">Strategic BI &amp; Insight Delivery</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2">
+                            Enterprise-grade simulation analyzing 7 merged datasets to uncover top engagement categories for Social Tech Inc., driving a 20% resource reallocation.
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-black/40 border border-white/5 mb-6">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Rows Processed</div>
+                                <div class="text-base font-bold text-white mt-0.5">100M+</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Merged Sets</div>
+                                <div class="text-base font-bold text-blue-400 mt-0.5">7 Sources</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Engagement</div>
+                                <div class="text-base font-bold text-cyan-400 mt-0.5">+35% Sustained</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="w-full py-2.5 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-primary hover:border-primary text-white text-sm font-medium transition-all flex items-center justify-center gap-2 group-hover:bg-primary group-hover:border-primary" 
+                       href="./stitch_premium_data_analytics_portfolio/accenture_data_analytics_case_study/code.html">
+                        <span>Read Case Study</span>
+                        <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+                    </a>
+                </div>
+
+                <!-- Project 4: COVID-19 Health Pipeline -->
+                <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-500/20 transition-all"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                                <span class="material-symbols-outlined text-xl">dns</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="bg-[#1e1e1e] border border-white/10 text-cyan-400 text-xs px-2.5 py-1 rounded-md font-semibold">Python 3.9</span>
+                                <span class="bg-[#1e1e1e] border border-white/10 text-gray-300 text-xs px-2.5 py-1 rounded-md font-semibold">Elasticsearch</span>
+                                <span class="bg-[#1e1e1e] border border-white/10 text-gray-300 text-xs px-2.5 py-1 rounded-md font-semibold">Kibana</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Real-time Health Data Pipeline</h3>
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2">
+                            Distributed ETL infrastructure aggregating and normalizing global vaccination metrics in real-time with sub-second querying and Kibana visual analytics.
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-black/40 border border-white/5 mb-6">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Records Streamed</div>
+                                <div class="text-base font-bold text-cyan-400 mt-0.5">50M+</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Latency</div>
+                                <div class="text-base font-bold text-white mt-0.5">&lt; 500ms</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Cluster</div>
+                                <div class="text-base font-bold text-blue-400 mt-0.5">3 Nodes</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="w-full py-2.5 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-primary hover:border-primary text-white text-sm font-medium transition-all flex items-center justify-center gap-2 group-hover:bg-primary group-hover:border-primary" 
+                       href="./stitch_premium_data_analytics_portfolio/covid_vaccination_analytics_case_study/code.html">
+                        <span>Read Case Study</span>
+                        <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Experience & Operational History -->
+        <section class="py-20 border-t border-white/5" id="experience">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left: Operational Timeline -->
+                <div class="lg:col-span-7">
+                    <div class="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-2">
+                        <span class="material-symbols-outlined text-base">work_history</span>
+                        <span>Track Record</span>
+                    </div>
+                    <h2 class="text-3xl font-bold text-white mb-8">Operational History</h2>
+
+                    <div class="space-y-6">
+                        <!-- Role 1 -->
+                        <div class="glass-panel rounded-2xl p-6 relative border-l-4 border-l-primary">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-white">Vedminds</h3>
+                                <span class="bg-primary/10 border border-primary/20 text-primary text-xs px-2.5 py-0.5 rounded-full font-medium">Current</span>
+                            </div>
+                            <div class="text-cyan-400 text-sm font-semibold mb-3">Software Engineer</div>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                Architecting scalable backend services and engineering complex data pipelines for high-traffic enterprise clients. Leading engineering efforts in deploying resilient microservices architectures, query optimizations, and automated CI/CD workflows.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-xs text-gray-400">
+                                <span class="px-2 py-1 bg-black/40 rounded border border-white/5">Microservices</span>
+                                <span class="px-2 py-1 bg-black/40 rounded border border-white/5">Backend Architecture</span>
+                                <span class="px-2 py-1 bg-black/40 rounded border border-white/5">Data Engineering</span>
+                            </div>
+                        </div>
+
+                        <!-- Role 2 -->
+                        <div class="glass-panel rounded-2xl p-6 relative border-l-4 border-l-cyan-400">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-white">Accenture Simulation</h3>
+                                <span class="bg-white/5 border border-white/10 text-gray-400 text-xs px-2.5 py-0.5 rounded-full font-medium">Completed</span>
+                            </div>
+                            <div class="text-cyan-400 text-sm font-semibold mb-3">Data Analyst — Strategic BI Simulation</div>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                Conducted end-to-end data cleansing, exploratory data analysis, and modeling across 7 disparate datasets totaling 100M+ user interactions. Built executive-ready dashboards and communicated strategic findings to C-suite stakeholders.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-xs text-gray-400">
+                                <span class="px-2 py-1 bg-black/40 rounded border border-white/5">Data Modeling</span>
+                                <span class="px-2 py-1 bg-black/40 rounded border border-white/5">Executive Storytelling</span>
+                                <span class="px-2 py-1 bg-black/40 rounded border border-white/5">ETL Cleansing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Toolkit & Technical Skills -->
+                <div class="lg:col-span-5" id="skills">
+                    <div class="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-2">
+                        <span class="material-symbols-outlined text-base">terminal</span>
+                        <span>Proficiencies</span>
+                    </div>
+                    <h2 class="text-3xl font-bold text-white mb-8">Technical Toolkit</h2>
+
+                    <div class="space-y-4">
+                        <!-- Data & Analytics -->
+                        <div class="glass-panel p-5 rounded-2xl">
+                            <div class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-blue-400 text-lg">insights</span>
+                                <span>Analytics &amp; Business Intelligence</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Power BI</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">DAX</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Tableau</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Advanced Excel</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Data Storytelling</span>
+                            </div>
+                        </div>
+
+                        <!-- Data Engineering -->
+                        <div class="glass-panel p-5 rounded-2xl">
+                            <div class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-cyan-400 text-lg">database</span>
+                                <span>Data Engineering &amp; Pipelines</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Python 3.x</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">SQL (PostgreSQL/MySQL)</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Pandas / NumPy</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Elasticsearch</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Kibana</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">ETL Pipelines</span>
+                            </div>
+                        </div>
+
+                        <!-- Software Engineering -->
+                        <div class="glass-panel p-5 rounded-2xl">
+                            <div class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-purple-400 text-lg">code</span>
+                                <span>Software &amp; Architecture</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">JavaScript / TS</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">REST APIs</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Microservices</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Docker</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-medium text-gray-200">Git &amp; CI/CD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact & Connect Section -->
+        <section class="py-20 border-t border-white/5" id="contact">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 relative overflow-hidden border border-white/10 text-center max-w-4xl mx-auto">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-cyan-500/10 to-transparent pointer-events-none"></div>
+                
+                <span class="inline-flex p-3 rounded-2xl bg-blue-500/10 text-blue-400 mb-6 border border-blue-500/20">
+                    <span class="material-symbols-outlined text-3xl">mail</span>
+                </span>
+                
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Let's Build Something High-Performance</h2>
+                <p class="text-gray-400 text-base max-w-xl mx-auto mb-8">
+                    Open to opportunities in Data Analytics, Software Engineering, and Data Architecture. Reach out to discuss collaborative ventures or high-impact roles.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="mailto:sathwikbhat7@gmail.com" class="bg-primary hover:bg-blue-600 text-white font-medium px-6 py-3 rounded-xl primary-glow-btn flex items-center gap-2 text-sm transition-all">
+                        <span class="material-symbols-outlined text-base">send</span>
+                        <span>Send an Email</span>
+                    </a>
+                    <a href="https://github.com/sathwikbhat7" target="_blank" rel="noopener noreferrer" class="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium px-6 py-3 rounded-xl flex items-center gap-2 text-sm transition-all">
+                        <span class="material-symbols-outlined text-base">terminal</span>
+                        <span>GitHub Profile</span>
+                    </a>
+                    <a href="./Sathwik-Resume.pdf" target="_blank" class="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium px-6 py-3 rounded-xl flex items-center gap-2 text-sm transition-all">
+                        <span class="material-symbols-outlined text-base">description</span>
+                        <span>Download Resume</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-10 bg-[#080808] border-t border-white/5 text-xs text-gray-500">
+        <div class="flex flex-col md:flex-row justify-between items-center px-4 md:px-12 max-w-[1200px] mx-auto gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-white font-semibold">Obsidian Data Labs</span>
+                <span>•</span>
+                <span>Engineered for Performance</span>
+            </div>
+            
+            <div>
+                © 2026 Sathwik. All rights reserved.
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="#about" class="hover:text-gray-300 transition-colors">Back to Top ↑</a>
+                <a href="https://github.com/sathwikbhat7" target="_blank" class="hover:text-gray-300 transition-colors">GitHub</a>
+                <a href="./Sathwik-Resume.pdf" target="_blank" class="hover:text-gray-300 transition-colors">Resume</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive script for mobile menu -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function toggleMobileMenu() {
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('hidden');
+            }
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        }
+    </script>
+</body>
+</html>
