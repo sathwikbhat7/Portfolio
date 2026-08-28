@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Case Study: Data Analytics - Obsidian Data Labs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#8990a8",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "surface-bright": "#3a3939",
+                        "on-primary": "#002e6a",
+                        "secondary": "#4cd7f6",
+                        "surface-container-highest": "#353534",
+                        "inverse-primary": "#005ac2",
+                        "surface": "#131313",
+                        "on-secondary": "#003640",
+                        "on-tertiary": "#283044",
+                        "surface-variant": "#353534",
+                        "outline-variant": "#424754",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#adc6ff",
+                        "surface-container-low": "#1c1b1b",
+                        "on-background": "#e5e2e1",
+                        "on-surface-variant": "#c2c6d6",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "tertiary": "#bec6e0",
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-dim": "#131313",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-error": "#690005",
+                        "primary-fixed": "#d8e2ff",
+                        "error-container": "#93000a",
+                        "outline": "#8c909f",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "primary-container": "#4d8eff",
+                        "surface-tint": "#adc6ff",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#22293d",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-secondary-fixed": "#001f26",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-container": "#201f1f",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#001a42",
+                        "on-secondary-container": "#00424e",
+                        "secondary-fixed": "#acedff",
+                        "background": "#131313",
+                        "on-primary-container": "#00285d",
+                        "secondary-container": "#03b5d3",
+                        "inverse-surface": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-base": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "code-snippet": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-base": ["16px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code-snippet": ["14px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "500" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+            border-color: #4d8eff;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased font-body-base">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-2xl flex justify-between items-center h-16 px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tighter">
+            Obsidian Data Labs
+        </div>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 font-body-base text-body-base px-2 py-1 rounded" href="#">Experience</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 font-body-base text-body-base px-2 py-1 rounded" href="#">Skills</a>
+<a class="text-primary font-semibold border-b-2 border-primary pb-1 font-body-base text-body-base px-2 py-1 active:scale-95 transition-transform" href="#">Projects</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 font-body-base text-body-base px-2 py-1 rounded" href="#">Education</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 font-body-base text-body-base px-2 py-1 rounded" href="#">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary-container font-label-caps text-label-caps px-4 py-2 rounded active:scale-95 transition-transform hover:bg-primary-fixed-dim">
+            Resume
+        </button>
+</nav>
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="relative py-24 mb-16 rounded-xl border border-white/5 bg-surface-container grid-pattern overflow-hidden">
+<div class="relative z-10 max-w-3xl mx-auto text-center px-6">
+<p class="font-label-caps text-label-caps text-secondary mb-4 tracking-widest uppercase">Project Case Study</p>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6 text-on-surface tracking-tight">Strategic Business Intelligence &amp; Insight Delivery</h1>
+<p class="font-body-base text-body-base text-on-surface-variant text-lg max-w-2xl mx-auto">
+                    A professional simulation focused on deep-dive content category analysis for a leading social media client, transforming raw engagement metrics into actionable corporate strategy.
+                </p>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-container pointer-events-none"></div>
+</section>
+<!-- Context & Details Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-24">
+<div class="md:col-span-8 bg-surface-container-low border border-white/5 rounded-xl p-8 glow-hover transition-all duration-300 relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dataset</span>
+<h3 class="font-headline-md text-headline-md">The Challenge</h3>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant mb-6">
+                        The client required a rigorous analysis of extensive user interaction datasets to identify which content categories drive the highest engagement and retention. The objective was to pivot their content acquisition strategy based on empirical evidence rather than intuition.
+                    </p>
+<ul class="space-y-2 font-code-snippet text-code-snippet text-tertiary">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 100M+ Rows Processed</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 7 Distinct Datasets Merged</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Automated ETL Pipeline Implementation</li>
+</ul>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container border border-white/5 rounded-xl p-8 flex flex-col justify-between glow-hover transition-all duration-300">
+<div>
+<h4 class="font-label-caps text-label-caps text-secondary mb-4 border-b border-white/10 pb-2">Client Profile</h4>
+<div class="font-headline-md text-headline-md mb-2">Social Tech Inc.</div>
+<p class="font-body-base text-body-base text-on-surface-variant text-sm">Global social networking platform focusing on rich media sharing.</p>
+</div>
+<div class="mt-8 pt-4 border-t border-white/10">
+<span class="font-label-caps text-label-caps text-outline block mb-1">Role</span>
+<span class="font-code-snippet text-code-snippet text-on-surface">Data Analyst (Simulation)</span>
+</div>
+</div>
+</section>
+<!-- Visuals / Data Viz Showcase -->
+<section class="mb-24">
+<h2 class="font-headline-md text-headline-md mb-8 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">bar_chart</span> Insight Visualizations
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface border border-white/5 rounded-xl p-4 glow-hover transition-all duration-300">
+<div class="w-full h-64 bg-cover bg-center rounded-lg border border-white/10 mb-4" data-alt="A highly detailed, professional data visualization dashboard displaying a sleek, modern bar chart on a dark obsidian background. The chart uses a sophisticated palette of deep blues and vivid cyan accents to represent data points, glowing slightly against the dark canvas, indicating high performance metrics. The aesthetic is corporate, analytical, and premium, suitable for a Fortune 500 boardroom presentation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB43n08zfsuRW_XxjnOKof8Bfon0vf1uOscQHIvXFWTgdJFlW4g39vgMb4xgE1louiuqibNavdR4EI0MKmlmLd6lqP8LDGtVR1W68flWzOq8eIM1Q6d5GCpkiOzRJUGCkjkA_LRuG-HIOUav7n-3kjzdxqjbok4_tLw638dYydQGVCvsLAN58Tmsi7FvDJqzxXvnQAB1d6zSWQtnMiwMfBpqjOtJKMCtCpbdNy-aF4dp561BqtTHAyB')"></div>
+<h4 class="font-body-base text-body-base font-semibold px-2">Category Performance Matrix</h4>
+</div>
+<div class="bg-surface border border-white/5 rounded-xl p-4 glow-hover transition-all duration-300">
+<div class="w-full h-64 bg-cover bg-center rounded-lg border border-white/10 mb-4" data-alt="A minimalist and authoritative data story slide featuring a central, glowing ring chart or pie chart. The background is a stark, elegant dark charcoal grey. The segments of the chart are highlighted in electric blue and soft cyan, emphasizing strategic dominance in specific segments. The typography surrounding the chart is clean, legible, and highly technical, reflecting a top-tier consulting firm's visual standards." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVoTeGZRyfWEoAmX2jNEYqDVuAPCVC-0GaAT7zdwVaDj5vobEeeIQ43m-aJud-tQXAYNIkosnvTIgB6Z8nWGOAB21BdYm0-XlSt4-dfJkNKSWDFkslMalZwh_mawaUNKkgHZBKA7XlRH_QPQjYnlIam36fGQ4-3u0s5IJMI-m7tXSt99m9JWkBaGt68WXYKfxpg6-0ecZoqWnTHgNr7uRf2X4INflk5T3vcHDiaaZkrM7M6fMIBZRs')"></div>
+<h4 class="font-body-base text-body-base font-semibold px-2">Engagement Distribution Analysis</h4>
+</div>
+</div>
+</section>
+<!-- Analysis & Results -->
+<section class="bg-surface-container-low border border-white/10 rounded-xl p-8 md:p-12 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-[120px]">lightbulb</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10">
+<div>
+<h3 class="font-headline-md text-headline-md mb-6 text-primary">Strategic Findings</h3>
+<ul class="space-y-4 font-body-base text-body-base text-on-surface-variant">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1 text-sm">check_circle</span>
+<span><strong>Animals &amp; Science</strong> emerged as the top-performing categories, driving 35% higher sustained engagement than lifestyle content.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1 text-sm">check_circle</span>
+<span>Identified a negative correlation between highly produced content and user comment volume.</span>
+</li>
+</ul>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-6 text-secondary">Actionable Results</h3>
+<p class="font-body-base text-body-base text-on-surface-variant mb-6">
+                        Delivered a comprehensive strategic presentation recommending a 20% budget reallocation towards science and nature content creators, projected to increase overall platform dwell time by 12% in Q3.
+                    </p>
+<button class="w-full md:w-auto bg-transparent border border-white/20 hover:bg-white/5 text-on-surface font-code-snippet text-code-snippet px-6 py-3 rounded transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span> Download Full Report
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5 flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md text-on-surface mb-6 md:mb-0">
+            Obsidian Data Labs
+        </div>
+<div class="flex gap-6 mb-6 md:mb-0">
+<a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">GitHub</a>
+<a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">LinkedIn</a>
+<a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Twitter</a>
+<a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">ResearchGate</a>
+</div>
+<div class="font-label-caps text-label-caps text-secondary dark:text-secondary">
+            © 2024 Obsidian Data Labs. Engineered for Performance.
+        </div>
+</footer>
+</body></html>

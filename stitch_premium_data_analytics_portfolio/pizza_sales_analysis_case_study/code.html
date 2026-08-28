@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pizza Sales Analysis - Case Study</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#8990a8",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "surface-bright": "#3a3939",
+                        "on-primary": "#002e6a",
+                        "secondary": "#4cd7f6",
+                        "surface-container-highest": "#353534",
+                        "inverse-primary": "#005ac2",
+                        "surface": "#131313",
+                        "on-secondary": "#003640",
+                        "on-tertiary": "#283044",
+                        "surface-variant": "#353534",
+                        "outline-variant": "#424754",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#adc6ff",
+                        "surface-container-low": "#1c1b1b",
+                        "on-background": "#e5e2e1",
+                        "on-surface-variant": "#c2c6d6",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "tertiary": "#bec6e0",
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-dim": "#131313",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-error": "#690005",
+                        "primary-fixed": "#d8e2ff",
+                        "error-container": "#93000a",
+                        "outline": "#8c909f",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "primary-container": "#4d8eff",
+                        "surface-tint": "#adc6ff",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#22293d",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-secondary-fixed": "#001f26",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-container": "#201f1f",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#001a42",
+                        "on-secondary-container": "#00424e",
+                        "secondary-fixed": "#acedff",
+                        "background": "#131313",
+                        "on-primary-container": "#00285d",
+                        "secondary-container": "#03b5d3",
+                        "inverse-surface": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "container-max": "1200px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-base": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "code-snippet": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-base": ["16px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code-snippet": ["14px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "500" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            background-color: #0a0a0a;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at center, rgba(59, 130, 246, 0.03) 0%, transparent 70%);
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: #121212;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-panel-hover:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+        }
+
+        .code-block {
+            background-color: #0a0a0a;
+            border-left: 2px solid #06b6d4;
+        }
+
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative">
+<!-- Background Pattern -->
+<div class="fixed inset-0 bg-grid-pattern z-0 pointer-events-none"></div>
+<!-- Navigation -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-2xl">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tighter">
+                Obsidian Data Labs
+            </div>
+<nav class="hidden md:flex space-x-8">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-base text-body-base hover:bg-white/5 duration-300 px-3 py-2 rounded-DEFAULT" href="#">Experience</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-base text-body-base hover:bg-white/5 duration-300 px-3 py-2 rounded-DEFAULT" href="#">Skills</a>
+<a class="text-primary font-semibold border-b-2 border-primary pb-1 font-body-base text-body-base hover:bg-white/5 duration-300 px-3 py-2" href="#">Projects</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-base text-body-base hover:bg-white/5 duration-300 px-3 py-2 rounded-DEFAULT" href="#">Education</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-base text-body-base hover:bg-white/5 duration-300 px-3 py-2 rounded-DEFAULT" href="#">Contact</a>
+</nav>
+<button class="hidden md:block bg-primary text-white font-body-base text-body-base px-4 py-2 rounded-DEFAULT hover:bg-primary/90 transition-colors">
+                Resume
+            </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow z-10 pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Hero Section -->
+<section class="mb-24">
+<div class="glass-panel rounded-xl p-8 md:p-12 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+<span class="font-label-caps text-label-caps text-secondary mb-4 block uppercase tracking-widest">Case Study</span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-on-surface mb-6">Pizza Sales Analysis</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant mb-8 max-w-3xl">
+                    SQL &amp; Excel Driven Operations Optimization
+                </p>
+<div class="flex flex-wrap gap-4 mt-8">
+<span class="glass-panel px-4 py-2 rounded-full font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">database</span> SQL Server
+                    </span>
+<span class="glass-panel px-4 py-2 rounded-full font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">table_chart</span> Excel Power Pivot
+                    </span>
+<span class="glass-panel px-4 py-2 rounded-full font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">query_stats</span> Data Analysis
+                    </span>
+</div>
+</div>
+</section>
+<!-- Context & KPI Bento Grid -->
+<section class="mb-24 grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Context -->
+<div class="md:col-span-8 glass-panel rounded-xl p-8 flex flex-col justify-center glass-panel-hover transition-all duration-300">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">radar</span> Context &amp; Objectives
+                </h2>
+<p class="font-body-base text-body-base text-on-surface-variant">
+                    Analyzing over 50,000 transaction logs from a high-volume pizza chain to optimize inventory management and peak-hour staffing. The objective was to transform raw order data into actionable operational insights, reducing waste and improving customer service times during critical rush hours.
+                </p>
+</div>
+<!-- KPIs -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<div class="glass-panel rounded-xl p-6 flex-1 glass-panel-hover transition-all duration-300 relative overflow-hidden">
+<div class="absolute right-0 bottom-0 opacity-10">
+<span class="material-symbols-outlined text-[100px]">calendar_today</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Busiest Day</span>
+<div class="font-headline-md text-headline-md text-primary">Friday</div>
+<div class="font-label-caps text-label-caps text-secondary mt-1">+24% vs Average</div>
+</div>
+<div class="glass-panel rounded-xl p-6 flex-1 glass-panel-hover transition-all duration-300 relative overflow-hidden">
+<div class="absolute right-0 bottom-0 opacity-10">
+<span class="material-symbols-outlined text-[100px]">local_pizza</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Top Selling</span>
+<div class="font-headline-md text-headline-md text-primary">The Classic</div>
+<div class="font-label-caps text-label-caps text-secondary mt-1">1,240 Units / Mo</div>
+</div>
+</div>
+</section>
+<!-- Analysis & Visuals -->
+<section class="mb-24">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- SQL Code Snippet -->
+<div class="glass-panel rounded-xl overflow-hidden glass-panel-hover transition-all duration-300 flex flex-col">
+<div class="bg-surface-container-low px-4 py-2 border-b border-white/5 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">code</span>
+<span class="font-code-snippet text-code-snippet text-on-surface-variant">peak_hours.sql</span>
+</div>
+<div class="p-6 code-block flex-grow overflow-x-auto">
+<pre class="font-code-snippet text-code-snippet text-on-surface-variant"><span class="text-secondary">SELECT</span> 
+    <span class="text-primary">DATEPART</span>(hour, order_time) <span class="text-secondary">AS</span> Order_Hour,
+    <span class="text-secondary">COUNT</span>(order_id) <span class="text-secondary">AS</span> Total_Orders,
+    <span class="text-secondary">SUM</span>(total_price) <span class="text-secondary">AS</span> Revenue
+<span class="text-secondary">FROM</span> 
+    pizza_sales
+<span class="text-secondary">GROUP BY</span> 
+    <span class="text-primary">DATEPART</span>(hour, order_time)
+<span class="text-secondary">ORDER BY</span> 
+    Total_Orders <span class="text-secondary">DESC</span>;
+                        </pre>
+</div>
+</div>
+<!-- Excel Visual Placeholder -->
+<div class="glass-panel rounded-xl p-1 glass-panel-hover transition-all duration-300 relative group h-full min-h-[300px]">
+<div class="bg-cover bg-center w-full h-full rounded-lg absolute inset-0 m-1 opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A highly detailed, professional Excel dashboard visualization showing pizza sales data. The interface is in a sophisticated dark mode theme, featuring minimalist bar charts and line graphs analyzing peak ordering hours. The color palette utilizes deep obsidian blacks, crisp whites, and vibrant data-glow accents in bright cyan and soft blue. The overall mood is analytical, highly technical, and modern." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjGtzrpuAcOERio8rfZSe8qKghsLkGaU8D05c6qZYbw9QXpBO3om-q8EJ4SpCVb62_V6QyGmRcWCWJkP0wQBOAV8qAcTKxPpjPPsvWXHUiYWx34qWrTs8xh5tTb40a-G3PbWkf71jwFLkpkBv4E_F-c3Ox3vHfVwzzl1ws57ouBAy8WUMTH7uW9j8nBOkIu3idzBgn-kKYn9J0iFPI3VSgodSJrtlXdsZgPGGg-KCRfLBVFhzfG81A')"></div>
+<div class="absolute bottom-4 left-4 right-4 bg-surface/90 backdrop-blur-md p-4 rounded-lg border border-white/10 flex items-center justify-between">
+<div>
+<span class="font-body-base text-body-base text-on-surface block">Demand Patterns Dashboard</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Excel Power Pivot &amp; Charts</span>
+</div>
+<span class="material-symbols-outlined text-secondary">open_in_new</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Results -->
+<section>
+<div class="glass-panel rounded-xl p-8 md:p-12 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl -ml-32 -mb-32"></div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-8 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">trending_up</span> Results &amp; Impact
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div>
+<div class="font-display-lg-mobile text-secondary mb-2">15%</div>
+<div class="font-body-base text-body-base text-on-surface">Reduction in ingredient waste through optimized inventory forecasting.</div>
+</div>
+<div>
+<div class="font-display-lg-mobile text-primary mb-2">12m</div>
+<div class="font-body-base text-body-base text-on-surface">Average decrease in customer wait times during peak hours.</div>
+</div>
+<div>
+<div class="font-display-lg-mobile text-secondary mb-2">ROI</div>
+<div class="font-body-base text-body-base text-on-surface">Data-driven staffing schedules led to significant operational efficiency gains.</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md text-on-surface mb-4 md:mb-0">
+                Obsidian Data Labs
+            </div>
+<div class="font-label-caps text-label-caps text-secondary dark:text-secondary mb-4 md:mb-0">
+                © 2024 Obsidian Data Labs. Engineered for Performance.
+            </div>
+<div class="flex space-x-6">
+<a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">GitHub</a>
+<a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">LinkedIn</a>
+<a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Twitter</a>
+<a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">ResearchGate</a>
+</div>
+</div>
+</footer>
+</body></html>
